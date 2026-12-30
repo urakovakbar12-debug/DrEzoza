@@ -1,0 +1,16 @@
+/* Faqat iPhone uchun: "bo'yin" (Dynamic Island) va pastki chiziq atrofidagi joy, Safari boshqaruvlari */
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;z-index:1;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg)}
+header{padding-top:calc(12px + env(safe-area-inset-top))}
+main{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.ask{z-index:2;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+button,a,label,summary{touch-action:manipulation}
+button,label,header,legend,.how,.scope{-webkit-user-select:none;user-select:none}
+button,a,canvas{-webkit-touch-callout:none}
+.primary:active,.row:active,.link:active{opacity:.7}
+#find,.f input,.f select{-webkit-appearance:none;appearance:none}
+.f select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%239db4cb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px}
+header>div{flex:1;min-width:0}
+#back{flex:none;width:44px;min-height:44px;margin:0 -6px 0 -12px;display:flex;align-items:center;justify-content:center}
+#back svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}

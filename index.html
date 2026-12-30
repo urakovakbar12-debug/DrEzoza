@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Dr. E'zoza</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ios.css"><link rel="stylesheet" href="web.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#060d1a">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr. E'zoza"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
+<header><button id="back" aria-label="Orqaga" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button><div><h1>Dr. E'zoza</h1><p id="stepname"></p></div><button id="about" class="link">Ilova haqida</button></header>
+<main>
+<section id="s-home">
+  <div id="install" hidden><b>Avval telefonga o'rnating</b><ol><li>Shu sahifani Safari'da oching.</li><li>Ulashish (Share) tugmasini bosing.</li><li>"Bosh ekranga qo'shish" (Add to Home Screen) ni tanlang va ilovani o'sha yerdan oching.</li></ol>Brauzerda qilingan yozuvlar o'rnatilgan ilovaga o'tmaydi.</div>
+  <button id="new" class="primary">Yangi tekshiruv</button>
+  <input id="find" type="search" placeholder="Bemorni qidirish" aria-label="Bemorni qidirish" hidden>
+  <div id="list"></div>
+  <button id="wipe" class="link danger" hidden>Barcha yozuvlarni o'chirish</button>
+</section>
+<section id="s-pat" hidden>
+  <form id="pat" autocomplete="off">
+    <label class="f">Familiya<input name="last" maxlength="40" autocapitalize="words" enterkeyhint="next"></label>
+    <label class="f">Ism<input name="first" maxlength="40" autocapitalize="words" enterkeyhint="next"></label>
+    <label class="f"><span>Otasining ismi <em>(ixtiyoriy)</em></span><input name="mid" maxlength="40" autocapitalize="words" enterkeyhint="next"></label>
+    <fieldset class="dob"><legend>Tug'ilgan sana</legend><div>
+      <label class="f">Kun<input name="d" inputmode="numeric" maxlength="2"></label>
+      <label class="f">Oy<select name="m"><option value="">Tanlang</option></select></label>
+      <label class="f">Yil<input name="y" inputmode="numeric" maxlength="4"></label></div></fieldset>
+    <p id="agetext" class="small" aria-live="polite"></p>
+  </form>
+  <div id="patmsg" class="note bad" role="alert" hidden></div>
+  <div class="actions"><button id="topat" class="primary">Davom etish: nafasni yozish</button></div>
+</section>
+<section id="s-rec" hidden>
+  <div class="scope"><canvas id="wave"></canvas><div id="timer">00:00</div><p id="tsub"></p><div class="track"><i id="tbar"></i></div></div>
+  <ol class="how"><li>Tinch xonada o'tiring, gapirmang.</li><li>Telefonning pastki qismini (mikrofonni) og'izdan 5-10 sm uzoqda, sal yonroqda ushlang.</li><li>Og'iz orqali, sal eshitilarli nafas oling. Kamida 20 soniya kerak.</li></ol>
+  <div id="recmsg" class="note" role="status" aria-live="polite" hidden></div>
+  <div class="actions"><button id="rec" class="primary">Yozishni boshlash</button><button id="skip" class="link">Yozuvsiz davom etish</button></div>
+</section>
+<section id="s-snd" hidden><div id="snd"></div>
+  <div class="actions"><button id="confirm" class="primary">Tasdiqlash uchun yana yozish</button><button id="finish" class="primary">Xulosani ko'rish</button><button id="toq" class="link">Shikoyatlarni qo'shish (ixtiyoriy)</button><button id="rerec" class="link">Boshidan yozish</button></div>
+  <p class="small">Nafas qisishi, isitma, ko'krak og'rig'i yoki balg'amda qon bo'lsa, shikoyatlarni albatta qo'shing: ularni ovozdan bilib bo'lmaydi.</p>
+</section>
+<section id="s-q" hidden>
+  <form id="form"></form>
+  <div id="qmsg" class="note bad" role="alert" hidden></div>
+  <div class="actions"><button id="eval" class="primary">Xulosani ko'rish</button></div>
+</section>
+<section id="s-res" hidden><div id="out"></div>
+  <div class="actions"><button id="pdf" class="primary">PDF yuborish yoki saqlash</button></div>
+  <div id="pdfmsg" class="note" role="status" aria-live="polite" hidden></div>
+  <div id="out2"></div>
+  <div class="actions"><button id="edit" class="link">Shikoyatlarni qo'shish yoki o'zgartirish</button><button id="wavsave" class="link">Ovoz faylini yuborish yoki saqlash</button><button id="repeat" class="link">Shu bemorni qayta tekshirish</button>
+  <button id="tohome" class="link">Bemorlar ro'yxati</button><button id="del" class="link danger">Bu yozuvni o'chirish</button></div>
+</section>
+<section id="s-about" hidden><h2>Ilova nima qiladi</h2>
+  <p>Nafas tovushini telefon mikrofonida yozadi, nafas tezligini sanaydi va hushtaksimon tovushni qidiradi. Xulosa ovozdan chiqariladi. Hushtak faqat ikki yozuvda ketma-ket topilsa hisobga olinadi. Shikoyatlarni qo'shish ixtiyoriy.</p>
+  <h2>Nima qila olmaydi</h2>
+  <p>Yakuniy tashxis qo'ymaydi. Oddiy telefon mikrofoni stetoskop o'rnini bosmaydi, o'pkadagi mayda xirillashlarni ishonchli eshitmaydi. Ilova telefonda haqiqiy bemorlarda hali sinovdan o'tmagan.</p>
+  <p>Hushtakni topish ICBHI 2017 ochiq bazasida (126 bemor) o'rgatilgan. Model ko'rmagan bemorlarda hushtagi bor 100 ta yozuvdan 67 tasini topgan, hushtagi yo'q 100 ta yozuvdan 11 tasida adashib "eshitildi" degan. Baza stetoskop va ko'krak mikrofonida yozilgan, telefonda natija boshqacha bo'lishi mumkin.</p>
+  <p>Kasallik belgisi topilmasa ham, bu sog'lomlik kafolati emas.</p>
+  <h2>Bemor ma'lumotlari</h2><p>Ism, tug'ilgan sana, javoblar va ovoz yozuvi faqat shu telefonda saqlanadi. Ilova ularni internetga yubormaydi, faylni faqat o'zingiz ulashasiz. Yozuvlarni istalgan payt o'chirishingiz mumkin. Ilova yoki Safari ma'lumotlari o'chirilsa, ular ham o'chadi. Muhim xulosani PDF qilib saqlab qo'ying. Telefoningizga ekran qulfini qo'ying.</p>
+  <h2>Shoshilinch holat</h2><p>Lab yoki barmoqlar ko'karsa yoki nafas keskin qiyinlashsa, ilovani kutmang, <a href="tel:103">103</a> ga qo'ng'iroq qiling.</p>
+  <div class="actions"><button id="closeabout" class="primary">Tushunarli</button></div></section>
+</main>
+<div id="ask" class="ask" role="dialog" aria-modal="true" aria-labelledby="asktext" hidden><div><p id="asktext"></p><button id="askyes" class="primary stop">O'chirish</button><button id="askno" class="link">Bekor qilish</button></div></div>
+<script src="dsp.js"></script><script src="model.js"></script><script src="wheeze.js"></script><script src="web.js"></script></body></html>
